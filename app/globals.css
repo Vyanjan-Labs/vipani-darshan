@@ -45,4 +45,50 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Card entrance animation */
+  .listing-card-enter {
+    animation: cardFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Stagger delays for up to 12 cards */
+  .listing-card-enter:nth-child(1)  { animation-delay: 0ms; }
+  .listing-card-enter:nth-child(2)  { animation-delay: 55ms; }
+  .listing-card-enter:nth-child(3)  { animation-delay: 110ms; }
+  .listing-card-enter:nth-child(4)  { animation-delay: 165ms; }
+  .listing-card-enter:nth-child(5)  { animation-delay: 220ms; }
+  .listing-card-enter:nth-child(6)  { animation-delay: 275ms; }
+  .listing-card-enter:nth-child(7)  { animation-delay: 330ms; }
+  .listing-card-enter:nth-child(8)  { animation-delay: 385ms; }
+  .listing-card-enter:nth-child(9)  { animation-delay: 440ms; }
+  .listing-card-enter:nth-child(10) { animation-delay: 495ms; }
+  .listing-card-enter:nth-child(11) { animation-delay: 550ms; }
+  .listing-card-enter:nth-child(12) { animation-delay: 605ms; }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(0 0% 92%) 25%,
+    hsl(0 0% 97%) 50%,
+    hsl(0 0% 92%) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Input, Select, SelectItem, Spinner } from "@heroui/react";
+import { Input, Select, SelectItem } from "@heroui/react";
 import { getListings, getCategories } from "@/lib/api";
 import type { Listing } from "@/types";
 import { AppNavbar } from "@/components/layout/AppNavbar";
@@ -16,6 +16,7 @@ import {
   RiSparklingLine,
 } from "@remixicon/react";
 import { ICON } from "@/design/icon-sizes";
+import { DUMMY_LISTINGS } from "@/lib/dummy-data";
 
 export default function HomePage() {
   const [listings, setListings] = useState<Listing[]>([]);
@@ -29,9 +30,12 @@ export default function HomePage() {
     setLoading(true);
     try {
       const res = await getListings({ search, city, category });
-      setListings(res.data);
+      // Fall back to dummy data when the backend returns nothing
+      const data: Listing[] = res.data ?? [];
+      setListings(data.length > 0 ? data : DUMMY_LISTINGS);
     } catch {
-      setListings([]);
+      // API unreachable — show dummy data so the page is never blank
+      setListings(DUMMY_LISTINGS);
     } finally {
       setLoading(false);
     }
@@ -136,8 +140,18 @@ export default function HomePage() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-20">
-            <Spinner color="primary" size="lg" label={STRINGS.common.loading} />
+          /* Skeleton shimmer grid */
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="overflow-hidden rounded-2xl border border-default-200/80 bg-white shadow-vipani">
+                <div className="skeleton-shimmer aspect-[4/3] w-full" />
+                <div className="space-y-2 p-3">
+                  <div className="skeleton-shimmer h-4 w-3/4 rounded-lg" />
+                  <div className="skeleton-shimmer h-4 w-1/2 rounded-lg" />
+                  <div className="skeleton-shimmer h-3 w-2/3 rounded-lg" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : listings.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-default-300 bg-white/60 px-6 py-16 text-center shadow-sm">
@@ -150,7 +164,9 @@ export default function HomePage() {
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
             {listings.map((l) => (
-              <ListingCard key={l.id} listing={l} />
+              <div key={l.id} className="listing-card-enter">
+                <ListingCard listing={l} />
+              </div>
             ))}
           </div>
         )}
