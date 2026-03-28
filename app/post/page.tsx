@@ -45,9 +45,8 @@ export default function PostPage() {
   });
 
   useEffect(() => {
-    if (!user) router.push(ROUTES.login);
-    getCategories().then((r) => setCategories(r.data.categories));
-  }, [user, router]);
+    getCategories().then((r) => setCategories(r.data.categories ?? [])).catch(() => setCategories([]));
+  }, []);
 
   const setField = (key: keyof typeof form, val: string) =>
     setForm((f) => ({ ...f, [key]: val }));

@@ -27,6 +27,8 @@ export interface Listing {
 export interface AuthState {
   user: User | null;
   token: string | null;
+  role: "buyer" | "seller" | null;
   setAuth: (user: User, token: string) => void;
+  setRole: (role: "buyer" | "seller") => void;
   logout: () => void;
 }

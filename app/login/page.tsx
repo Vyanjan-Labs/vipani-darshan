@@ -60,7 +60,7 @@ export default function LoginPage() {
     try {
       const res = await verifyOtp(phone, otp);
       setAuth(res.data.user, res.data.access_token);
-      router.push(ROUTES.home);
+      router.push(ROUTES.roleSelect);
     } catch (e: unknown) {
       const err = e as { response?: { status?: number } };
       if (err.response?.status === HTTP.STATUS_NOT_FOUND) setStep("register");
@@ -80,7 +80,7 @@ export default function LoginPage() {
     try {
       const res = await register({ name, phone, city, shop_name: shopName || undefined });
       setAuth(res.data.user, res.data.access_token);
-      router.push(ROUTES.home);
+      router.push(ROUTES.roleSelect);
     } catch {
       setError(STRINGS.login.errorRegister);
     } finally {

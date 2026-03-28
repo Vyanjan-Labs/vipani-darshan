@@ -21,11 +21,11 @@ export default function MyListingsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) return router.push(ROUTES.login);
     getMyListings()
-      .then((r) => setListings(r.data))
+      .then((r) => setListings(r.data ?? []))
+      .catch(() => setListings([]))
       .finally(() => setLoading(false));
-  }, [user, router]);
+  }, []);
 
   const markSold = async (id: number) => {
     await updateListing(id, { status: "sold" });
