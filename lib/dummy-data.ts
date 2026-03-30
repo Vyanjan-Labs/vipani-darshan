@@ -22,7 +22,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9876543210",
     status: "active",
     created_at: new Date(Date.now() - 1 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1002,
@@ -41,7 +40,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9765432100",
     status: "active",
     created_at: new Date(Date.now() - 2 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1003,
@@ -60,7 +58,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9654321009",
     status: "active",
     created_at: new Date(Date.now() - 3 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1004,
@@ -79,7 +76,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9543210098",
     status: "active",
     created_at: new Date(Date.now() - 4 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1005,
@@ -98,7 +94,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9432100987",
     status: "active",
     created_at: new Date(Date.now() - 5 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1006,
@@ -117,7 +112,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9321009876",
     status: "active",
     created_at: new Date(Date.now() - 6 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1007,
@@ -136,7 +130,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9210098765",
     status: "active",
     created_at: new Date(Date.now() - 7 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1008,
@@ -155,7 +148,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9100987654",
     status: "active",
     created_at: new Date(Date.now() - 8 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1009,
@@ -174,7 +166,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "9009876543",
     status: "active",
     created_at: new Date(Date.now() - 9 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1010,
@@ -193,7 +184,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "8998765432",
     status: "active",
     created_at: new Date(Date.now() - 10 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1011,
@@ -212,7 +202,6 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "8887654321",
     status: "active",
     created_at: new Date(Date.now() - 11 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
   {
     id: 1012,
@@ -231,6 +220,5 @@ export const DUMMY_LISTINGS: Listing[] = [
     contact_number: "8776543210",
     status: "active",
     created_at: new Date(Date.now() - 12 * 86400000).toISOString(),
-    updated_at: new Date().toISOString(),
   },
 ];
