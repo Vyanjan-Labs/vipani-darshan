@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { STORAGE_KEYS } from "@/config/storage-keys";
-import type { AuthState, User, SellerProfile } from "@/types";
+import type { AuthState, User, SellerOnboardingData } from "@/types";
 
 const getPersistedRole = (): "buyer" | "seller" | null => {
   if (typeof window === "undefined") return null;
@@ -9,7 +9,7 @@ const getPersistedRole = (): "buyer" | "seller" | null => {
   return null;
 };
 
-const getPersistedSellerProfile = (): SellerProfile | null => {
+const getPersistedSellerProfile = (): SellerOnboardingData | null => {
   if (typeof window === "undefined") return null;
   const stored = localStorage.getItem(STORAGE_KEYS.SELLER_PROFILE);
   if (stored) {
@@ -39,7 +39,7 @@ export const useAuth = create<AuthState>((set) => ({
     }
     set({ role });
   },
-  setSellerProfile: (sellerProfile: SellerProfile) => {
+  setSellerProfile: (sellerProfile: SellerOnboardingData) => {
     if (typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEYS.SELLER_PROFILE, JSON.stringify(sellerProfile));
     }
