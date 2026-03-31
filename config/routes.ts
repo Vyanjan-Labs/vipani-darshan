@@ -7,7 +7,6 @@ export const ROUTES = {
   post: "/post",
   myListings: "/my-listings",
   roleSelect: "/role-select",
-  sellerSetup: "/seller-setup",
   seller: "/seller",
   listing: (id: number) => `/listing/${id}` as const,
 } as const;

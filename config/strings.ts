@@ -146,25 +146,4 @@ export const STRINGS = {
     quickPostCta: "Post a New Listing",
     listingsHeading: "Your Listings",
   },
-  sellerSetup: {
-    title: "Complete your Seller Profile",
-    subtitle: "Just a few more details so buyers know who they are dealing with.",
-    nameLabel: "Full Name",
-    namePlaceholder: "Enter your full name",
-    addressLabel: "Shop / Home Address",
-    addressPlaceholder: "Complete address where buyers can find you",
-    sexLabel: "Sex",
-    sexPlaceholder: "Select",
-    sexOptions: {
-      male: "Male",
-      female: "Female",
-      other: "Other"
-    },
-    dobLabel: "Date of Birth",
-    mapLabel: "Pinpoint your location",
-    mapHint: "Click anywhere on the map to drop a pin.",
-    submit: "Complete Setup",
-    submitLoading: "Saving...",
-    errorIncomplete: "Please fill out all fields and select a location on the map.",
-  },
 } as const;

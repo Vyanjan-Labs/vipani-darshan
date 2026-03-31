@@ -4,5 +4,4 @@
 export const STORAGE_KEYS = {
   AUTH_TOKEN: "vipani_token",
   USER_ROLE: "vipani_role",
-  SELLER_PROFILE: "vipani_seller_profile",
 } as const;

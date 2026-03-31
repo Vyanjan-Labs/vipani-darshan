@@ -47,9 +47,8 @@ export default function RoleSelectPage() {
   };
 
   const handleSeller = () => {
-    // Only set the role upon completion of the setup, or here if we want to bypass later.
-    // For now we navigate to the setup page.
-    router.push(ROUTES.sellerSetup);
+    setRole("seller");
+    router.push(ROUTES.seller);
   };
 
   return (
